@@ -376,3 +376,29 @@ h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(3.9rem, 6.4vw, 6
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Project walkthroughs remain readable without scripting. */
+.walk { margin-top: 22px; border-block: 1px solid var(--line); }
+.walk summary { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; list-style: none; cursor: pointer; font-size: .94rem; font-weight: 700; }
+.walk summary::-webkit-details-marker { display: none; }
+.walk summary::after { content: '+'; font-size: 1.2rem; line-height: 1; }
+.walk[open] summary::after { content: '−'; }
+.walk-body { padding: 0 0 19px; }
+.walk small { color: var(--muted); }
+.walk-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.walk button, .share-project { background: var(--surface-2); border: 1px solid var(--line); color: var(--text); font: inherit; font-size: .79rem; font-weight: 700; padding: 10px; border-radius: 8px; cursor: pointer; }
+.walk button[aria-pressed="true"] { color: var(--lime-contrast); background: var(--lime); }
+.walk-step h4 { font-size: 1rem; margin: 16px 0 6px; }
+.walk-step p { font-size: .9rem; line-height: 1.65; color: var(--muted); margin: 0; }
+.share-project { float: right; margin: 14px 0 0 4px; }
+.project-info { display: flow-root; }
+.project-card:target { border-color: var(--muted); }
+.project-info .text-link:hover { color: var(--text); text-decoration: underline; }
+@media(max-width: 470px) {
+  .share-project { float: none; display: block; }
+  .project-info .text-link { margin-top: 16px; }
+}
+
+/* Keep lime backgrounds, but use a darker green for text on light surfaces. */
+[data-theme="light"] :is(.eyebrow, .project-number, .hero-greeting span, .text-highlight, .about-copy em, .skill-icon) { color: #426312; }
+[data-theme="light"] :is(.desktop-nav a, .footer-links a, .mobile-nav a, .hero-mini-socials a, .text-link, .more-work a):hover { color: #365611; }

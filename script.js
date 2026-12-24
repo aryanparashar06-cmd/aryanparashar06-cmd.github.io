@@ -82,3 +82,47 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 
 // Current year automatically updates.
 document.getElementById('year').textContent = String(new Date().getFullYear());
+
+// Each project owns its own selector. Without JS the details show every step.
+projectCards.forEach((card) => {
+  const controls = card.querySelector('.walk-controls');
+  if (!controls) return;
+  const steps = card.querySelectorAll('.walk-step');
+  const buttons = controls.querySelectorAll('button');
+  function selectStep(index) {
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    steps.forEach((step, i) => { step.hidden = i !== index; });
+  }
+  buttons.forEach((button, i) => button.addEventListener('click', () => selectStep(i)));
+  selectStep(0);
+  controls.hidden = false;
+
+  const share = card.querySelector('.share-project');
+  share.hidden = false;
+  share.setAttribute('aria-label', 'Copy link to ' + card.querySelector('h3').textContent);
+  share.setAttribute('aria-live', 'polite');
+  let reset;
+  share.addEventListener('click', async () => {
+    const url = new URL(location.pathname, location.origin);
+    url.hash = card.id;
+    try {
+      await navigator.clipboard.writeText(url.href);
+      share.textContent = 'Copied!';
+      clearTimeout(reset);
+      reset = setTimeout(() => { share.textContent = 'Copy link'; }, 2000);
+    } catch {
+      window.prompt('Copy this project link', url.href);
+    }
+  });
+});
+
+// Shared links always open the right card, even after filtering.
+function revealLinkedProject() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target?.matches('[data-category]')) return;
+  if (target.hidden) document.querySelector('[data-filter="all"]').click();
+  target.querySelector('.walk').open = true;
+  target.scrollIntoView({block: 'start'});
+}
+window.addEventListener('hashchange', revealLinkedProject);
+revealLinkedProject();
