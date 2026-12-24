@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=kinetic1" />
+  <script src="script.js?v=kinetic1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,6 +41,7 @@
         <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a>
       </nav>
       <div class="nav-actions">
+        <button id="jump" type="button" aria-label="Quick navigation" aria-haspopup="dialog" title="Quick navigation (Ctrl or Command + K)" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><kbd>Ctrl K</kbd></button>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme" title="Switch theme">
           <svg class="icon moon-icon"><use href="#icon-moon" /></svg><svg class="icon sun-icon"><use href="#icon-sun" /></svg>
         </button>
@@ -55,6 +56,12 @@
     </nav>
   </header>
 
+  <div id="reading" aria-hidden="true"></div>
+  <dialog id="finder" aria-label="Quick navigation">
+    <div class="finder-top"><input id="lookup" aria-label="Search sections and projects" placeholder="Find a project or section…" autocomplete="off" autofocus><button id="dismiss" aria-label="Close quick navigation">×</button></div>
+    <nav id="results" aria-label="Matching destinations"></nav>
+    <div class="keys">↑ ↓ Navigate &nbsp; · &nbsp; Enter Open &nbsp; · &nbsp; Esc Close</div>
+  </dialog>
   <main id="main">
     <section class="hero section" aria-labelledby="hero-title">
       <div class="hero-ambient hero-ambient-a" aria-hidden="true"></div>
@@ -62,9 +69,8 @@
       <div class="container hero-grid">
         <div class="hero-content">
           <p class="eyebrow intro-eyebrow"><span class="status-dot" aria-hidden="true"></span> AVAILABLE FOR INTERNSHIPS <span class="eyebrow-sep">/</span> 2026–27</p>
-          <p class="hero-greeting">Hey there, I'm Aryan <span aria-hidden="true">✳</span></p>
-          <h1 id="hero-title">I build things<br/>that <span class="text-highlight">make sense<span class="asterisk">✳</span></span></h1>
-          <p class="hero-description">Second-year B.Tech Computer Science student at <strong>VIT Chennai</strong>. I build web apps and explore how federated learning and smart contracts handle questions of privacy and trust.</p>
+          <h1 id="hero-title">Aryan<br><span class="text-highlight">Parashar<span class="spark" aria-hidden="true">✳</span></span></h1>
+          <p class="hero-description">Computer Science student at <strong>VIT Chennai</strong>. I build web apps and explore privacy and trust through federated learning and smart contracts.</p>
           <div class="hero-cta-row">
             <a class="button button-primary" href="#projects">Explore my work <svg class="icon"><use href="#icon-arrow" /></svg></a>
             <a class="button button-outline" href="https://github.com/aryanparashar06-cmd" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon"><use href="#icon-up-right" /></svg></a>
@@ -75,28 +81,18 @@
             <a href="https://leetcode.com/u/AryanParashar2113/" target="_blank" rel="noopener noreferrer">LeetCode <svg class="icon"><use href="#icon-up-right" /></svg></a>
           </div>
         </div>
-        <div class="hero-art" aria-label="Stylized developer code window">
-          <div class="art-grid" aria-hidden="true"></div>
-          <div class="floating-chip floating-chip-top"><span class="tiny-star">✳</span> always curious</div>
-          <div class="code-window">
-            <div class="code-window-head"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>about-me.js</span><span class="window-caption">● READY</span></div>
-            <div class="code-window-body" aria-hidden="true">
-              <div class="line"><span class="line-no">01</span><span><b class="syntax-purple">const</b> <b class="syntax-yellow">aryan</b> = {</span></div>
-              <div class="line"><span class="line-no">02</span><span class="indent">role: <b class="syntax-green">"student developer"</b>,</span></div>
-              <div class="line"><span class="line-no">03</span><span class="indent">focus: [<b class="syntax-green">"ML"</b>, <b class="syntax-green">"Web3"</b>],</span></div>
-              <div class="line"><span class="line-no">04</span><span class="indent">fuel: <b class="syntax-green">"curiosity"</b>,</span></div>
-              <div class="line"><span class="line-no">05</span><span class="indent">learning: <b class="syntax-orange">true</b>,</span></div>
-              <div class="line"><span class="line-no">06</span><span>};</span></div>
-              <div class="line gapline"><span class="line-no">07</span><span></span></div>
-              <div class="line"><span class="line-no">08</span><span><b class="syntax-purple">while</b> (curious) {</span></div>
-              <div class="line"><span class="line-no">09</span><span class="indent">build();</span></div>
-              <div class="line"><span class="line-no">10</span><span class="indent">learn();<span class="code-cursor"></span></span></div>
-              <div class="line"><span class="line-no">11</span><span>}</span></div>
-            </div>
-            <div class="code-window-foot"><span><i class="foot-dot"></i> All systems learning</span><span>JS / TS</span></div>
+        <div class="studio" aria-label="Interactive 3D artwork">
+          <div class="stage">
+            <canvas id="sculpture" aria-label="Rotating particle sculpture. Drag to rotate or use the arrow keys." tabindex="0"></canvas>
+            <span class="fig" aria-hidden="true">FIG. <span id="figIndex">01</span> / 03</span>
+            <span class="hint">DRAG TO ROTATE</span>
           </div>
-          <div class="floating-chip floating-chip-bottom"><svg class="icon"><use href="#icon-code" /></svg><span>build → test → learn</span></div>
-          <div class="orbit-smile" aria-hidden="true">:)</div>
+          <div class="deck" role="group" aria-label="Sculpture controls">
+            <button type="button" data-form="0" aria-pressed="true">Knot</button>
+            <button type="button" data-form="1" aria-pressed="false">Orbit</button>
+            <button type="button" data-form="2" aria-pressed="false">Wave</button>
+            <button id="motion" type="button" aria-label="Pause animation">Ⅱ</button>
+          </div>
         </div>
       </div>
       <div class="container hero-bottom"><span>SCROLL TO EXPLORE</span><span class="hero-bottom-line"></span><span>01 / 05</span></div>
