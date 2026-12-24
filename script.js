@@ -97,6 +97,10 @@ projectCards.forEach((card) => {
   selectStep(0);
   controls.hidden = false;
 
+});
+
+// Every card has a permanent link, including projects without a walkthrough.
+projectCards.forEach((card) => {
   const share = card.querySelector('.share-project');
   share.hidden = false;
   share.setAttribute('aria-label', 'Copy link to ' + card.querySelector('h3').textContent);
@@ -121,7 +125,8 @@ function revealLinkedProject() {
   const target = document.getElementById(location.hash.slice(1));
   if (!target?.matches('[data-category]')) return;
   if (target.hidden) document.querySelector('[data-filter="all"]').click();
-  target.querySelector('.walk').open = true;
+  const walkthrough = target.querySelector('.walk');
+  if (walkthrough) walkthrough.open = true;
   target.scrollIntoView({block: 'start'});
 }
 window.addEventListener('hashchange', revealLinkedProject);
